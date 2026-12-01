@@ -1,0 +1,245 @@
+{
+  "name": "attack-sim-p1",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-c8a2234f1534",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "corp-internal": {
+      "index": "0",
+      "shortname": "corp-internal",
+      "longname": "clab-attack-sim-p1-corp-internal",
+      "fqdn": "corp-internal.attack-sim-p1.io",
+      "group": "",
+      "labdir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/corp-internal",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c8a2234f1534",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/corp-internal",
+        "clab-node-longname": "clab-attack-sim-p1-corp-internal",
+        "clab-node-name": "corp-internal",
+        "clab-node-type": "",
+        "clab-owner": "ang3l",
+        "clab-topo-file": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/attack-sim.clab.yaml",
+        "containerlab": "attack-sim-p1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "dmz-app": {
+      "index": "1",
+      "shortname": "dmz-app",
+      "longname": "clab-attack-sim-p1-dmz-app",
+      "fqdn": "dmz-app.attack-sim-p1.io",
+      "group": "",
+      "labdir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/dmz-app",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c8a2234f1534",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/dmz-app",
+        "clab-node-longname": "clab-attack-sim-p1-dmz-app",
+        "clab-node-name": "dmz-app",
+        "clab-node-type": "",
+        "clab-owner": "ang3l",
+        "clab-topo-file": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/attack-sim.clab.yaml",
+        "containerlab": "attack-sim-p1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "edge-router": {
+      "index": "2",
+      "shortname": "edge-router",
+      "longname": "clab-attack-sim-p1-edge-router",
+      "fqdn": "edge-router.attack-sim-p1.io",
+      "group": "",
+      "labdir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/edge-router",
+      "kind": "linux",
+      "image": "quay.io/frrouting/frr:10.0.1",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c8a2234f1534",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/edge-router",
+        "clab-node-longname": "clab-attack-sim-p1-edge-router",
+        "clab-node-name": "edge-router",
+        "clab-node-type": "",
+        "clab-owner": "ang3l",
+        "clab-topo-file": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/attack-sim.clab.yaml",
+        "containerlab": "attack-sim-p1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "ext-c2": {
+      "index": "3",
+      "shortname": "ext-c2",
+      "longname": "clab-attack-sim-p1-ext-c2",
+      "fqdn": "ext-c2.attack-sim-p1.io",
+      "group": "",
+      "labdir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/ext-c2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c8a2234f1534",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/ext-c2",
+        "clab-node-longname": "clab-attack-sim-p1-ext-c2",
+        "clab-node-name": "ext-c2",
+        "clab-node-type": "",
+        "clab-owner": "ang3l",
+        "clab-topo-file": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/attack-sim.clab.yaml",
+        "containerlab": "attack-sim-p1"
+      },
+      "port-bindings": [
+      ]
+    },
+    "net-sensor": {
+      "index": "4",
+      "shortname": "net-sensor",
+      "longname": "clab-attack-sim-p1-net-sensor",
+      "fqdn": "net-sensor.attack-sim-p1.io",
+      "group": "",
+      "labdir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/net-sensor",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-c8a2234f1534",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/clab-attack-sim-p1/net-sensor",
+        "clab-node-longname": "clab-attack-sim-p1-net-sensor",
+        "clab-node-name": "net-sensor",
+        "clab-node-type": "",
+        "clab-owner": "ang3l",
+        "clab-topo-file": "/home/ang3l/Desktop/Projects/4NG3L-Labs/netsec-lab/attack-sim.clab.yaml",
+        "containerlab": "attack-sim-p1"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "ext-c2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c9:54:cc",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge-router",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:fd:08:cb",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge-router",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:a2:7e:5e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "dmz-app",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:22:f1:af",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge-router",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:63:eb:b4",
+          "peer": "z"
+        },
+        "z": {
+          "node": "corp-internal",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:83:79:cd",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge-router",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:3d:fc:30",
+          "peer": "z"
+        },
+        "z": {
+          "node": "net-sensor",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:80:22:20",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

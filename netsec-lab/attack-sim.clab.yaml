@@ -1,0 +1,33 @@
+name: attack-sim-p1
+
+topology:
+  nodes:
+    ext-c2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2 curl nmap netcat-openbsd
+    edge-router:
+      kind: linux
+      image: quay.io/frrouting/frr:10.0.1
+    dmz-app:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2 python3 curl netcat-openbsd
+    corp-internal:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache iproute2 python3
+    net-sensor:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - apk add --no-cache tcpdump
+
+  links:
+    - endpoints: ["ext-c2:eth1", "edge-router:eth1"]
+    - endpoints: ["edge-router:eth2", "dmz-app:eth1"]
+    - endpoints: ["edge-router:eth3", "corp-internal:eth1"]
+    - endpoints: ["edge-router:eth4", "net-sensor:eth1"]

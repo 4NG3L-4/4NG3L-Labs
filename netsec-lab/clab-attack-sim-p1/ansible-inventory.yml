@@ -1,0 +1,19 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-attack-sim-p1-corp-internal:
+          ansible_host: 172.20.20.4
+        clab-attack-sim-p1-dmz-app:
+          ansible_host: 172.20.20.5
+        clab-attack-sim-p1-edge-router:
+          ansible_host: 172.20.20.6
+        clab-attack-sim-p1-ext-c2:
+          ansible_host: 172.20.20.2
+        clab-attack-sim-p1-net-sensor:
+          ansible_host: 172.20.20.3

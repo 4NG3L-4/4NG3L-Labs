@@ -1,0 +1,26 @@
+---
+corp-internal:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
+dmz-app:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+edge-router:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+ext-c2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.2
+net-sensor:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.3
