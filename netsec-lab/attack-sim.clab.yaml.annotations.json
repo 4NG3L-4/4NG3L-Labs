@@ -1,0 +1,127 @@
+{
+  "freeTextAnnotations": [
+    {
+      "id": "freeText_1796140931873",
+      "text": "10.20.1.10\nC2 Port: 4444",
+      "position": {
+        "x": 246.83022775939264,
+        "y": 291.6659528907923
+      },
+      "fontSize": 14,
+      "fontColor": "#bbbebf",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial"
+    },
+    {
+      "id": "freeText_1796141066835",
+      "text": "Tcpdump & Suricata IDS",
+      "position": {
+        "x": 154.42582051781193,
+        "y": 463
+      },
+      "fontSize": 14,
+      "fontColor": "#bbbebf",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "left",
+      "fontFamily": "Arial"
+    },
+    {
+      "id": "freeText_1796141124516",
+      "text": "tc mirrored",
+      "position": {
+        "x": 315.4258205178119,
+        "y": 393.5
+      },
+      "fontSize": 14,
+      "fontColor": "#bbbebf",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "left",
+      "fontFamily": "Arial",
+      "rotation": -24
+    },
+    {
+      "id": "freeText_1796141191295",
+      "text": "10.20.2.10:8080\nPivot Host",
+      "position": {
+        "x": 533.4493751216663,
+        "y": 260
+      },
+      "fontSize": 14,
+      "fontColor": "#bbbebf",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial"
+    },
+    {
+      "id": "freeText_1796141246845",
+      "text": "10.20.3.10:9000\nInternal LAN",
+      "position": {
+        "x": 540,
+        "y": 481
+      },
+      "fontSize": 14,
+      "fontColor": "#bbbebf",
+      "fontWeight": "normal",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAlign": "center",
+      "fontFamily": "Arial"
+    }
+  ],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "ext-c2",
+      "position": {
+        "x": 265.9672727272727,
+        "y": 240
+      }
+    },
+    {
+      "id": "edge-router",
+      "position": {
+        "x": 420,
+        "y": 340
+      }
+    },
+    {
+      "id": "dmz-app",
+      "position": {
+        "x": 540,
+        "y": 200
+      }
+    },
+    {
+      "id": "corp-internal",
+      "position": {
+        "x": 567.9493751216663,
+        "y": 430.5
+      }
+    },
+    {
+      "id": "net-sensor",
+      "position": {
+        "x": 220,
+        "y": 410.5
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

@@ -8,20 +8,7 @@ A reproducible, Git-versioned network security lab built with **Containerlab**, 
 
 The topology defines five containerized nodes wired via isolated point-to-point `veth` pairs inside dedicated Linux network namespaces:
 
-```text
-                       [ net-sensor ] (Passive Sensor / SPAN)
-                              ▲
-                              │ eth1 (tc mirred egress mirror)
-                              │ eth4
-[ ext-c2 ] ───eth1────eth1─── [ edge-router (FRR) ] ───eth2────eth1─── [ dmz-app ]
-(10.20.1.10)                  (10.20.1.1 / .2.1 / .3.1)                 (10.20.2.10:8080)
-                                      │
-                                     eth3
-                                      │
-                                     eth1
-                              [ corp-internal ]
-                              (10.20.3.10:9000)
-```
+![NetSec Lab Topology](./netsec-lab/topology-containerlab.png)
 
 ### Network Zones & Nodes
 
@@ -52,10 +39,10 @@ netsec-lab/
 
 The simulation reproduces a **DMZ-to-Internal Lateral Pivot & Outbound C2** kill chain across four automated stages:
 
-1. **Stage 1 — Multi-Port Reconnaissance (`TA0043` - Reconnaissance):** `ext-c2` probes exposed ports (`2222`, `8080`, `8443`, `9000`) on `dmz-app` (`10.20.2.10`) to identify reachable entry points (`8080/tcp open`).
-2. **Stage 2 — Baseline Segmentation Validation (Pivot Blocked):** `edge-router` enforces a `DROP` / blackhole policy between `dmz-app` (`10.20.2.10`) and `corp-internal` (`10.20.3.10`), confirming that east-west lateral movement fails under hardened rules.
-3. **Stage 3 — Lateral Pivot, C2 Beaconing & Exfiltration (`TA0008`, `TA0011`, `TA0010`):** Simulating an overly permissive firewall window, `dmz-app` pivots east-west to `corp-internal:9000`, initiates a periodic C2 beacon loop toward `ext-c2:4444`, and transfers a staged sample payload (`staging_sample.txt`).
-4. **Stage 4 — Containment & Re-Enforcement:** `edge-router` re-applies inter-zone filtering to block both the lateral path (`10.20.2.10` $\rightarrow$ `10.20.3.10`) and outbound C2 channel (`10.20.2.10` $\rightarrow$ `10.20.1.10`).
+1. **Stage 1 Multi-Port Reconnaissance (`TA0043` - Reconnaissance):** `ext-c2` probes exposed ports (`2222`, `8080`, `8443`, `9000`) on `dmz-app` (`10.20.2.10`) to identify reachable entry points (`8080/tcp open`).
+2. **Stage 2 Baseline Segmentation Validation (Pivot Blocked):** `edge-router` enforces a `DROP` / blackhole policy between `dmz-app` (`10.20.2.10`) and `corp-internal` (`10.20.3.10`), confirming that east-west lateral movement fails under hardened rules.
+3. **Stage 3 Lateral Pivot, C2 Beaconing & Exfiltration (`TA0008`, `TA0011`, `TA0010`):** Simulating an overly permissive firewall window, `dmz-app` pivots east-west to `corp-internal:9000`, initiates a periodic C2 beacon loop toward `ext-c2:4444`, and transfers a staged sample payload (`staging_sample.txt`).
+4. **Stage 4 Containment & Re-Enforcement:** `edge-router` re-applies inter-zone filtering to block both the lateral path (`10.20.2.10` $\rightarrow$ `10.20.3.10`) and outbound C2 channel (`10.20.2.10` $\rightarrow$ `10.20.1.10`).
 
 ---
 
